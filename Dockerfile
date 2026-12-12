@@ -16,7 +16,7 @@ RUN dotnet restore "E-Shop/EShop.csproj"
 # Install npm dependencies and build Tailwind CSS
 WORKDIR /src/E-Shop
 RUN npm install
-RUN npm run build:tailwind
+RUN npm run build:css
 
 # Build the application in Release mode
 WORKDIR /src
