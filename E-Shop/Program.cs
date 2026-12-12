@@ -75,8 +75,9 @@ using (var scope = app.Services.CreateScope())
         .GetRequiredService<ApplicationDbContext>();
 
     await db.Database.MigrateAsync();
-
     await IdentitySeeder.SeedAsync(scope.ServiceProvider);
+    await CategorySeeder.SeedAsync(db);
+    await ProductSeeder.SeedAsync(db);
 }
 
 if (!app.Environment.IsDevelopment())
