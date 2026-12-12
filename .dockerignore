@@ -1,0 +1,53 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Project build/publish directories
+bin
+obj
+publish
+dist
+
+# Node.js
+node_modules
+npm-debug.log
+yarn-error.log
+
+# IDEs
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+*.user
+*.suo
+*.sln.iml
+
+# EF Core
+Migrations.SqlServer.Backup
+
+# Logs
+logs
+*.log
+
+# Temporary files
+*.tmp
+.env
+.env.local
+.env.*.local
+
+# Docker
+Dockerfile
+.dockerignore
+docker-compose.yml
+docker-compose.*.yml
+
+# GitHub
+.github
+
+# Deployment
+deploy.sh
+*.md
+LICENSE
