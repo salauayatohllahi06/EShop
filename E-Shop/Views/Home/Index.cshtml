@@ -2,62 +2,93 @@
 
 @{
     ViewData["Title"] = "Home";
+    var flashSale = ViewBag.FlashSale as EShop.Models.FlashSale;
+    var categories = ViewBag.Categories as IEnumerable<EShop.Models.Category>
+                     ?? Enumerable.Empty<EShop.Models.Category>();
 }
 
+<!-- ============================================ -->
 <!-- HERO SECTION -->
-<section class="relative flex min-h-[650px] items-center overflow-hidden bg-gray-950 text-white"
-         style="background-image: linear-gradient(to right, rgba(15, 15, 15, 0.90), rgba(15, 15, 15, 0.45)), url('/images/BG.jfif'); background-size: cover; background-position: center; background-attachment: fixed;">
+<!-- ============================================ -->
 
-    <div class="mx-auto w-full max-w-7xl px-6 py-28">
+<section class="relative isolate min-h-[720px] overflow-hidden bg-[#0c0a09] text-white">
 
-        <div class="max-w-2xl">
+    <!-- Background image -->
+    <div class="absolute inset-0 -z-20 bg-cover bg-center"
+         style="background-image: url('/images/generalBG.avif');">
+    </div>
 
-            <p class="mb-5 font-bold uppercase tracking-[0.3em] text-orange-400">
-                Welcome to Psycho Store
-            </p>
+    <!-- Dark overlay -->
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-black via-black/85 to-black/35"></div>
 
-            <h1 class="text-5xl leading-tight font-black md:text-7xl">
-                Everything You Need.
-                <span class="text-orange-500">One Place.</span>
+    <!-- Orange atmospheric gradients -->
+    <div class="pointer-events-none absolute -right-40 top-10 -z-10 h-[500px] w-[500px] rounded-full bg-orange-600/20 blur-[140px]"></div>
+    <div class="pointer-events-none absolute -bottom-48 left-0 -z-10 h-[400px] w-[400px] rounded-full bg-red-600/15 blur-[120px]"></div>
+
+    <div class="mx-auto flex min-h-[720px] max-w-7xl items-center px-6 py-28">
+
+        <div class="max-w-3xl">
+
+            <div class="mb-8 inline-flex items-center gap-3 rounded-full border border-orange-500/30 bg-orange-500/10 px-5 py-2.5 backdrop-blur-md">
+                <span class="h-2 w-2 animate-pulse rounded-full bg-orange-400"></span>
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-orange-300">
+                    Welcome to Psycho Store
+                </span>
+            </div>
+
+            <h1 class="text-5xl leading-[1.08] font-black tracking-tight sm:text-6xl md:text-8xl">
+                Shopping
+                <span class="block">Made More</span>
+
+                <span class="block bg-gradient-to-r from-orange-400 via-orange-500 to-red-500 bg-clip-text text-transparent">
+                    Exciting.
+                </span>
             </h1>
 
-            <p class="mt-7 max-w-xl text-lg leading-8 text-gray-200 md:text-xl">
-                Discover quality products at great prices.
-                Shop your favourites and enjoy a convenient
-                shopping experience.
+            <p class="mt-8 max-w-xl text-base leading-8 text-gray-300 sm:text-lg">
+                Discover products worth having. Explore a collection
+                of quality finds, amazing deals and everything you need
+                for your everyday lifestyle.
             </p>
 
             <div class="mt-10 flex flex-wrap gap-4">
 
                 <a href="#products"
-                   class="rounded-lg bg-orange-600 px-8 py-4 font-bold text-white shadow-lg transition duration-300 hover:-translate-y-1 hover:bg-orange-700">
+                   class="group inline-flex items-center gap-3 rounded-xl bg-gradient-to-r from-orange-600 to-red-600 px-8 py-4 font-bold text-white shadow-xl shadow-orange-950/40 transition duration-300 hover:-translate-y-1 hover:shadow-orange-600/30">
                     Explore Products
-                    <i class="fa-solid fa-arrow-right ml-2"></i>
+                    <i class="fa-solid fa-arrow-right transition group-hover:translate-x-1"></i>
                 </a>
 
                 <a asp-controller="Category"
                    asp-action="Index"
-                   class="rounded-lg border border-white/60 px-8 py-4 font-bold text-white transition duration-300 hover:bg-white hover:text-gray-900">
+                   class="inline-flex items-center gap-3 rounded-xl border border-white/25 bg-white/5 px-8 py-4 font-bold text-white backdrop-blur-md transition duration-300 hover:border-orange-400 hover:bg-white/10">
                     Browse Categories
+                    <i class="fa-solid fa-grid-2 text-orange-400"></i>
                 </a>
 
             </div>
 
-            <div class="mt-12 flex flex-wrap gap-8 text-sm text-gray-200">
+            <div class="mt-14 flex flex-wrap gap-x-9 gap-y-5 border-t border-white/10 pt-8">
 
-                <div>
-                    <i class="fa-solid fa-check-circle mr-2 text-orange-400"></i>
-                    Quality Products
+                <div class="flex items-center gap-3">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-orange-500/15 text-orange-400">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <span class="text-sm font-medium text-gray-300">Quality Finds</span>
                 </div>
 
-                <div>
-                    <i class="fa-solid fa-cart-shopping mr-2 text-orange-400"></i>
-                    Easy Shopping
+                <div class="flex items-center gap-3">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-orange-500/15 text-orange-400">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+                    <span class="text-sm font-medium text-gray-300">Amazing Deals</span>
                 </div>
 
-                <div>
-                    <i class="fa-solid fa-truck-fast mr-2 text-orange-400"></i>
-                    Convenient Delivery
+                <div class="flex items-center gap-3">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-orange-500/15 text-orange-400">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <span class="text-sm font-medium text-gray-300">Easy Shopping</span>
                 </div>
 
             </div>
@@ -66,44 +97,65 @@
 
     </div>
 
+    <!-- Bottom gradient -->
+    <div class="absolute bottom-0 left-0 h-32 w-full bg-gradient-to-t from-[#0c0a09] to-transparent"></div>
+
 </section>
 
 
-@{
-    var flashSale = ViewBag.FlashSale as EShop.Models.FlashSale;
-}
-
+<!-- ============================================ -->
+<!-- FLASH SALE SECTION -->
+<!-- ============================================ -->
 @if (flashSale != null && flashSale.Items.Any())
 {
-    <section class="bg-green-900 rounded-2xl px-6 py-20 text-white">
+    <section class="relative isolate overflow-hidden bg-cover bg-center px-6 py-24 text-white"
+             style="background-image: linear-gradient(rgba(20,0,0,0.85), rgba(20,0,0,0.88)), url('two.avif');">
+        <!-- Decorative gradients -->
+        <div class="pointer-events-none absolute -left-40 top-0 -z-10 h-[450px] w-[450px] rounded-full bg-red-600/20 blur-[130px]"></div>
+        <div class="pointer-events-none absolute -right-32 bottom-0 -z-10 h-[400px] w-[400px] rounded-full bg-orange-600/20 blur-[120px]"></div>
+
         <div class="mx-auto max-w-7xl">
 
-            <div class="mb-10 flex flex-wrap items-end justify-between gap-5">
+            <div class="mb-12 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
 
                 <div>
-                    <p class="font-bold uppercase tracking-[0.3em] text-orange-400">
-                        Limited Time Offers
-                    </p>
 
-                    <h2 class="mt-3 text-3xl font-black text-black md:text-5xl">
+                    <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-2">
+                        <i class="fa-solid fa-bolt text-orange-400"></i>
+                        <span class="text-xs font-black uppercase tracking-[0.2em] text-orange-300">
+                            Limited Time Offers
+                        </span>
+                    </div>
+
+                    <h2 class="text-4xl leading-tight font-black md:text-6xl">
                         @flashSale.Title
+                        <span class="block bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent">
+                            Don't Miss Out.
+                        </span>
                     </h2>
 
-                    <p class="mt-3 text-gray-400">
-                        Grab these deals before the sale ends.
+                    <p class="mt-5 max-w-xl text-gray-400">
+                        Exclusive discounts on selected products.
+                        Get your favourites before these deals disappear.
                     </p>
+
                 </div>
 
-                <div class="rounded-xl border border-orange-500/30 bg-white px-6 py-4">
-                    <p class="text-xs font-bold uppercase tracking-widest text-orange-400">
-                        Sale Ends In
-                    </p>
+                <div class="rounded-2xl border border-orange-500/30 bg-gradient-to-br from-orange-500/15 to-red-500/10 p-6 shadow-xl shadow-black/20 backdrop-blur-md">
+
+                    <div class="flex items-center gap-2 text-orange-300">
+                        <i class="fa-regular fa-clock"></i>
+                        <p class="text-xs font-black uppercase tracking-[0.2em]">
+                            Sale Ends In
+                        </p>
+                    </div>
 
                     <div id="flashSaleCountdown"
-                         data-end="@flashSale.EndDate.ToString("yyyy-MM-ddTHH:mm:ss")"
-                         class="mt-2 text-2xl font-black text-black tracking-wider">
+                         data-end="@flashSale.EndDate.ToString("yyyy-MM-ddTHH:mm:ssZ")"
+                         class="mt-4 text-3xl font-black tracking-wider text-white sm:text-4xl">
                         Loading...
                     </div>
+
                 </div>
 
             </div>
@@ -120,122 +172,156 @@
                     var discountedPrice = item.Product.Price *
                         (1 - item.DiscountPercentage / 100);
 
-                    <div class="group overflow-hidden rounded-2xl border border-white/10 bg-white text-gray-900 transition duration-300 hover:-translate-y-1 hover:shadow-2xl">
+                    <div class="group overflow-hidden rounded-2xl border border-white/10 bg-[#211310] transition duration-500 hover:-translate-y-2 hover:border-orange-500/50 hover:shadow-2xl hover:shadow-orange-950/40">
 
-                        <div class="relative overflow-hidden">
+                        <div class="relative overflow-hidden bg-[#30201b]">
 
                             @if (!string.IsNullOrWhiteSpace(item.Product.ImageUrl))
                             {
                                 <img src="@item.Product.ImageUrl"
                                      alt="@item.Product.Name"
-                                     class="h-56 w-full object-cover transition duration-500 group-hover:scale-105" />
+                                     loading="lazy"
+                                     class="h-64 w-full object-cover transition duration-700 group-hover:scale-110" />
                             }
                             else
                             {
-                                <div class="flex h-56 items-center justify-center bg-gray-100 text-gray-400">
-                                    No Image
+                                <div class="flex h-64 items-center justify-center text-gray-500">
+                                    <i class="fa-regular fa-image text-4xl"></i>
                                 </div>
                             }
 
-                            <span class="absolute left-4 top-4 rounded-full bg-green-600 px-4 py-2 text-sm font-black text-white">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10"></div>
+
+                            <span class="absolute left-4 top-4 rounded-full bg-gradient-to-r from-orange-600 to-red-600 px-4 py-2 text-sm font-black text-white shadow-lg">
                                 -@item.DiscountPercentage%
+                            </span>
+
+                            <span class="absolute bottom-4 right-4 rounded-full border border-white/20 bg-black/50 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md">
+                                <i class="fa-solid fa-bolt mr-1 text-orange-400"></i>
+                                Flash Deal
                             </span>
 
                         </div>
 
                         <div class="p-5">
 
-                            <h3 class="truncate text-lg font-bold">
+                            <h3 class="truncate text-lg font-bold text-white">
                                 @item.Product.Name
                             </h3>
 
                             <div class="mt-4 flex flex-wrap items-center gap-3">
-                                <span class="text-xl font-black text-green-600">
+
+                                <span class="text-xl font-black text-orange-400">
                                     ₦@discountedPrice.ToString("N2")
                                 </span>
 
-                                <span class="text-sm text-gray-400 line-through">
+                                <span class="text-sm text-gray-500 line-through">
                                     ₦@item.Product.Price.ToString("N2")
                                 </span>
+
                             </div>
 
                             <a asp-controller="Product"
                                asp-action="Details"
                                asp-route-id="@item.Product.Id"
-                               class="mt-5 block rounded-lg bg-gray-950 px-5 py-3 text-center font-bold text-white transition hover:bg-orange-600">
+                               class="mt-6 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-600 to-red-600 px-5 py-3.5 font-bold text-white transition duration-300 hover:from-orange-500 hover:to-red-500">
                                 Grab This Deal
+                                <i class="fa-solid fa-arrow-right"></i>
                             </a>
 
                         </div>
+
                     </div>
                 }
 
             </div>
+
         </div>
+
     </section>
 }
 
 
+<!-- ============================================ -->
 <!-- CATEGORIES SECTION -->
-<section class="bg-white px-6 py-20">
+<!-- ============================================ -->
 
-    <div class="mx-auto max-w-7xl">
+<section class="relative overflow-hidden bg-cover bg-center px-6 py-24"
+         style="background-image: linear-gradient(rgba(255,247,237,0.88), rgba(255,247,237,0.88)), url('one.avif');">
 
-        <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+    <div class="pointer-events-none absolute -right-40 top-0 h-96 w-96 rounded-full bg-orange-200/40 blur-[100px]"></div>
+
+    <div class="relative mx-auto max-w-7xl">
+
+        <div class="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
 
             <div>
-                <p class="text-sm font-bold tracking-widest text-orange-600 uppercase">
-                    Browse by category
+
+                <p class="text-sm font-black uppercase tracking-[0.25em] text-orange-600">
+                    Explore the collection
                 </p>
 
-                <h2 class="mt-3 text-3xl font-black text-gray-900 md:text-4xl">
-                    Shop Categories
+                <h2 class="mt-4 text-4xl font-black tracking-tight text-[#1c1917] md:text-5xl">
+                    Shop by
+                    <span class="text-orange-600">Category.</span>
                 </h2>
 
-                <p class="mt-3 text-gray-500">
-                    Find exactly what you're looking for.
+                <p class="mt-4 max-w-lg text-gray-600">
+                    Discover different collections and find something
+                    that matches exactly what you're looking for.
                 </p>
+
             </div>
 
             <a asp-controller="Category"
                asp-action="Index"
-               class="font-bold text-orange-600 transition hover:text-orange-700">
+               class="inline-flex items-center gap-2 font-bold text-orange-700 transition hover:gap-4">
                 View All Categories
-                <i class="fa-solid fa-arrow-right ml-1"></i>
+                <i class="fa-solid fa-arrow-right"></i>
             </a>
 
         </div>
 
-        <div class="grid grid-cols-2 gap-6 md:grid-cols-4">
+        <div class="grid grid-cols-2 gap-5 md:grid-cols-4">
 
-            @foreach (var category in (ViewBag.Categories as IEnumerable<EShop.Models.Category> ?? Enumerable.Empty<EShop.Models.Category>()))
+            @foreach (var category in categories)
             {
                 <a asp-controller="Product"
                    asp-action="Index"
                    asp-route-category="@category.Name"
-                   class="group overflow-hidden rounded-2xl border border-gray-100 bg-gray-50 p-4 text-center transition duration-300 hover:-translate-y-1 hover:border-orange-200 hover:bg-orange-50 hover:shadow-lg">
+                   class="group relative isolate min-h-[250px] overflow-hidden rounded-2xl bg-[#292524] shadow-lg transition duration-500 hover:-translate-y-2 hover:shadow-2xl md:min-h-[310px]">
 
                     @if (!string.IsNullOrWhiteSpace(category.ImageUrl))
                     {
                         <img src="@category.ImageUrl"
                              alt="@category.Name"
-                             class="mb-4 h-36 w-full rounded-xl object-cover transition duration-500 group-hover:scale-[1.02]"
-                             loading="lazy" />
+                             loading="lazy"
+                             class="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 group-hover:scale-110" />
                     }
                     else
                     {
-                        <div class="mb-4 flex h-36 w-full items-center justify-center rounded-xl bg-gray-200 text-gray-400">
-                            No Image
+                        <div class="absolute inset-0 -z-20 flex items-center justify-center bg-gradient-to-br from-orange-800 to-[#1c1917]">
+                            <i class="fa-solid fa-layer-group text-5xl text-orange-200/40"></i>
                         </div>
                     }
 
-                    <h3 class="font-bold text-gray-900 transition group-hover:text-orange-600">
-                        @category.Name
-                    </h3>
+                    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/35 to-transparent"></div>
 
-                    <p class="mt-2 text-sm text-gray-500">
-                        @category.Description
-                    </p>
+                    <div class="absolute inset-x-0 bottom-0 p-5 md:p-6">
+
+                        <span class="mb-3 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-md transition group-hover:bg-orange-600 group-hover:border-orange-500">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                        </span>
+
+                        <h3 class="text-lg font-black text-white md:text-xl">
+                            @category.Name
+                        </h3>
+
+                        <p class="mt-2 line-clamp-2 text-xs leading-5 text-gray-300 md:text-sm">
+                            @category.Description
+                        </p>
+
+                    </div>
 
                 </a>
             }
@@ -247,48 +333,59 @@
 </section>
 
 
+<!-- ============================================ -->
 <!-- FEATURED PRODUCTS -->
-<section id="products" class="bg-gray-50 px-6 py-20">
+<!-- ============================================ -->
 
-    <div class="mx-auto max-w-7xl">
+<section id="products" class="relative overflow-hidden bg-cover bg-center px-6 py-24"
+         style="background-image: linear-gradient(rgba(255,255,255,0.90), rgba(255,247,237,0.90)), url('four.jfif');">
 
-        <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+    <div class="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-orange-200/30 blur-[110px]"></div>
+
+    <div class="relative mx-auto max-w-7xl">
+
+        <div class="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
 
             <div>
-                <p class="font-bold tracking-widest text-orange-600 uppercase">
-                    Our Collection
+
+                <p class="text-sm font-black uppercase tracking-[0.25em] text-orange-600">
+                    Handpicked for you
                 </p>
 
-                <h2 class="mt-3 text-3xl font-black text-gray-900 md:text-4xl">
-                    Featured Products
+                <h2 class="mt-4 text-4xl font-black tracking-tight text-gray-950 md:text-5xl">
+                    Featured
+                    <span class="text-orange-600">Products.</span>
                 </h2>
 
-                <p class="mt-3 text-gray-500">
-                    Explore some of our available products.
+                <p class="mt-4 text-gray-500">
+                    Take a look at some of our latest products.
                 </p>
+
             </div>
 
             <a asp-controller="Product"
                asp-action="Index"
-               class="hidden font-bold text-orange-600 transition hover:text-orange-700 sm:block">
+               class="hidden items-center gap-2 font-bold text-orange-700 transition hover:gap-4 sm:inline-flex">
                 View All Products
-                <i class="fa-solid fa-arrow-right ml-1"></i>
+                <i class="fa-solid fa-arrow-right"></i>
             </a>
 
         </div>
 
         @if (!Model.Any())
         {
-            <div class="rounded-2xl border border-gray-200 bg-white p-12 text-center">
+            <div class="rounded-3xl border border-orange-100 bg-white p-14 text-center shadow-sm">
 
-                <i class="fa-solid fa-box-open mb-5 text-5xl text-gray-300"></i>
+                <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-orange-50 text-orange-500">
+                    <i class="fa-solid fa-box-open text-3xl"></i>
+                </div>
 
-                <h3 class="text-xl font-bold text-gray-900">
-                    No products available yet
+                <h3 class="mt-6 text-2xl font-black text-gray-900">
+                    Nothing here just yet
                 </h3>
 
                 <p class="mt-3 text-gray-500">
-                    Products will appear here when they are added to the store.
+                    New products will appear here as soon as they're added.
                 </p>
 
             </div>
@@ -299,42 +396,56 @@
 
                 @foreach (var product in Model)
                 {
-                    <div class="group overflow-hidden rounded-2xl border border-gray-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+                    <div class="group overflow-hidden rounded-2xl border border-orange-100/80 bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:border-orange-200 hover:shadow-2xl hover:shadow-orange-950/10">
 
-                        @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
-                        {
-                            <img src="@product.ImageUrl"
-                                 alt="@product.Name"
-                                 class="h-56 w-full object-cover transition duration-500 group-hover:scale-105" />
-                        }
-                        else
-                        {
-                            <div class="flex h-56 items-center justify-center bg-gray-100 text-gray-400">
-                                No Image
-                            </div>
-                        }
+                        <div class="relative overflow-hidden bg-gray-100">
+
+                            @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                            {
+                                <img src="@product.ImageUrl"
+                                     alt="@product.Name"
+                                     loading="lazy"
+                                     class="h-64 w-full object-cover transition duration-700 group-hover:scale-110" />
+                            }
+                            else
+                            {
+                                <div class="flex h-64 items-center justify-center text-gray-400">
+                                    <i class="fa-regular fa-image text-4xl"></i>
+                                </div>
+                            }
+
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent opacity-0 transition duration-300 group-hover:opacity-100"></div>
+
+                            <span class="absolute left-4 top-4 rounded-full border border-white/70 bg-white/90 px-3 py-1.5 text-xs font-bold text-gray-800 shadow-sm backdrop-blur-md">
+                                @(product.Category?.Name ?? "Uncategorized")
+                            </span>
+
+                            <a asp-controller="Product"
+                               asp-action="Details"
+                               asp-route-id="@product.Id"
+                               class="absolute bottom-4 right-4 flex h-11 w-11 translate-y-3 items-center justify-center rounded-full bg-orange-600 text-white opacity-0 shadow-lg transition duration-300 hover:bg-orange-700 group-hover:translate-y-0 group-hover:opacity-100">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+
+                        </div>
 
                         <div class="p-5">
 
-                            <p class="text-sm font-medium text-gray-500">
-                                @(product.Category?.Name ?? "Uncategorized")
-                            </p>
-
-                            <h3 class="mt-2 truncate text-lg font-bold text-gray-900">
+                            <h3 class="truncate text-lg font-bold text-gray-900 transition group-hover:text-orange-700">
                                 @product.Name
                             </h3>
 
-                            <div class="mt-5 flex items-center justify-between">
+                            <div class="mt-5 flex items-center justify-between gap-3">
 
-                                <span class="text-lg font-black text-orange-600">
+                                <span class="text-xl font-black text-orange-600">
                                     ₦@product.Price.ToString("N2")
                                 </span>
 
                                 <a asp-controller="Product"
                                    asp-action="Details"
                                    asp-route-id="@product.Id"
-                                   class="rounded-lg bg-gray-900 px-4 py-2 text-sm font-bold text-white transition hover:bg-orange-600">
-                                    View
+                                   class="rounded-lg bg-gray-950 px-4 py-2.5 text-sm font-bold text-white transition duration-300 hover:bg-orange-600">
+                                    View Product
                                 </a>
 
                             </div>
@@ -345,6 +456,15 @@
                 }
 
             </div>
+
+            <div class="mt-10 text-center sm:hidden">
+                <a asp-controller="Product"
+                   asp-action="Index"
+                   class="inline-flex items-center gap-2 rounded-xl bg-gray-950 px-7 py-3.5 font-bold text-white transition hover:bg-orange-600">
+                    View All Products
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
         }
 
     </div>
@@ -352,37 +472,67 @@
 </section>
 
 
-<!-- CALL TO ACTION -->
-<section class="bg-white px-6 py-20">
+<!-- ============================================ -->
+<!-- FINAL CALL TO ACTION -->
+<!-- ============================================ -->
 
-    <div class="mx-auto max-w-7xl overflow-hidden rounded-3xl bg-orange-600 px-8 py-16 text-center text-white shadow-xl md:px-16">
+    <section class="relative overflow-hidden bg-cover bg-center"
+             style="background-image: linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.82)), url('three.avif');">
+    <div class="pointer-events-none absolute -left-32 top-0 -z-10 h-96 w-96 rounded-full bg-orange-600/20 blur-[120px]"></div>
+    <div class="pointer-events-none absolute -right-32 bottom-0 -z-10 h-96 w-96 rounded-full bg-red-600/20 blur-[120px]"></div>
 
-        <p class="font-bold tracking-widest text-orange-200 uppercase">
-            Your next favourite is waiting
-        </p>
+    <div class="mx-auto max-w-7xl">
 
-        <h2 class="mt-4 text-3xl font-black md:text-5xl">
-            Find Something You Love
-        </h2>
+        <div class="relative overflow-hidden rounded-[2rem] border border-orange-500/20 bg-gradient-to-br from-orange-700 via-orange-600 to-red-700 px-8 py-16 text-center shadow-2xl shadow-orange-950/30 md:px-16 md:py-24">
 
-        <p class="mx-auto mt-5 max-w-xl leading-7 text-orange-100">
-            Browse our collection and discover products worth having.
-            Your next great shopping experience starts here.
-        </p>
+            <!-- Decorative circles -->
+            <div class="pointer-events-none absolute -right-20 -top-32 h-80 w-80 rounded-full border-[40px] border-white/10"></div>
+            <div class="pointer-events-none absolute -bottom-40 -left-20 h-80 w-80 rounded-full border-[40px] border-white/10"></div>
 
-        <a asp-controller="Product"
-           asp-action="Index"
-           class="mt-9 inline-block rounded-lg bg-white px-9 py-4 font-bold text-orange-700 shadow transition hover:-translate-y-1 hover:bg-gray-100">
-            Start Shopping
-            <i class="fa-solid fa-arrow-right ml-2"></i>
-        </a>
+            <div class="relative">
+
+                <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-white/30 bg-white/15 text-2xl text-white backdrop-blur-md">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                </div>
+
+                <p class="mt-7 text-sm font-black uppercase tracking-[0.3em] text-orange-100">
+                    Your next favourite is waiting
+                </p>
+
+                <h2 class="mx-auto mt-5 max-w-3xl text-4xl leading-tight font-black text-white md:text-6xl">
+                    Good Finds.
+                    <span class="block text-orange-100">Great Experiences.</span>
+                </h2>
+
+                <p class="mx-auto mt-6 max-w-xl leading-8 text-orange-50">
+                    Explore our collection, discover exciting deals
+                    and find products you'll love. Your next shopping
+                    experience starts here.
+                </p>
+
+                <a asp-controller="Product"
+                   asp-action="Index"
+                   class="mt-10 inline-flex items-center gap-3 rounded-xl bg-white px-9 py-4 font-black text-orange-700 shadow-xl transition duration-300 hover:-translate-y-1 hover:bg-orange-50">
+                    Start Shopping
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
 
     </div>
 
 </section>
 
+
+<!-- ============================================ -->
+<!-- FLASH SALE COUNTDOWN -->
+<!-- ============================================ -->
+
 <script>
     document.addEventListener("DOMContentLoaded", function () {
+
         const countdown = document.getElementById("flashSaleCountdown");
 
         if (!countdown) return;
@@ -396,6 +546,7 @@
         if (isNaN(endDate)) return;
 
         function updateCountdown() {
+
             const difference = endDate - Date.now();
 
             if (difference <= 0) {
@@ -409,18 +560,23 @@
             const seconds = Math.floor((difference / 1000) % 60);
 
             countdown.textContent =
-                days + "d " + hours + "h " +
-                minutes + "m " + seconds + "s";
+                days + "d " +
+                String(hours).padStart(2, "0") + "h " +
+                String(minutes).padStart(2, "0") + "m " +
+                String(seconds).padStart(2, "0") + "s";
         }
 
         updateCountdown();
 
         const timer = setInterval(function () {
+
             updateCountdown();
 
             if (endDate <= Date.now()) {
                 clearInterval(timer);
             }
+
         }, 1000);
+
     });
 </script>
