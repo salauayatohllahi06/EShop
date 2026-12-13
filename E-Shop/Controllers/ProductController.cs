@@ -39,6 +39,7 @@ namespace EShop.Controllers
         }
 
         // PRODUCT LIST, SEARCH, FILTER AND SORT
+
         public async Task<IActionResult> Index(
             string? searchTerm,
             string? category,
@@ -50,13 +51,25 @@ namespace EShop.Controllers
                 .AsQueryable();
 
             // SEARCH
+            searchTerm = searchTerm?.Trim();
+
             if (!string.IsNullOrWhiteSpace(searchTerm))
             {
-                products = products.Where(p =>
-                    p.Name.Contains(searchTerm) ||
-                    p.Description.Contains(searchTerm) ||
-                    (p.Category != null &&
-                     p.Category.Name.Contains(searchTerm)));
+                // Allow searches containing multiple words.
+                var searchWords = searchTerm
+                    .Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+                foreach (var word in searchWords)
+                {
+                    var term = word;
+
+                    products = products.Where(p =>
+                        EF.Functions.ILike(p.Name, $"%{term}%") ||
+                        EF.Functions.ILike(p.Description, $"%{term}%") ||
+                        (p.Category != null &&
+                         EF.Functions.ILike(p.Category.Name, $"%{term}%"))
+                    );
+                }
             }
 
             // CATEGORY FILTER
@@ -87,6 +100,7 @@ namespace EShop.Controllers
 
             return View(await products.ToListAsync());
         }
+
 
         // PRODUCT DETAILS
         public async Task<IActionResult> Details(int? id)

@@ -1,0 +1,142 @@
+﻿@model EShop.ViewModels.FlashSaleViewModel
+
+@{
+    ViewData["Title"] = "Create Flash Sale";
+}
+
+<div class="min-h-screen bg-gray-50 px-6 py-10">
+    <div class="mx-auto max-w-4xl">
+
+        <div class="mb-8">
+            <a asp-action="Index"
+               class="text-sm font-semibold text-orange-600 hover:underline">
+                ← Back to Flash Sales
+            </a>
+
+            <h1 class="mt-4 text-3xl font-black text-gray-900">
+                Create Flash Sale
+            </h1>
+
+            <p class="mt-2 text-gray-500">
+                Select up to four products and set individual discounts.
+            </p>
+        </div>
+
+        <form asp-action="Create" method="post"
+              class="space-y-8 rounded-2xl border border-gray-200 bg-white p-8 shadow-sm">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All"
+                 class="text-sm text-red-600"></div>
+
+            <div>
+                <label asp-for="Title"
+                       class="mb-2 block font-semibold text-gray-700">
+                    Sale Title
+                </label>
+                <input asp-for="Title"
+                       class="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-orange-500" />
+                <span asp-validation-for="Title"
+                      class="text-sm text-red-600"></span>
+            </div>
+
+            <div class="grid gap-5 sm:grid-cols-2">
+                <div>
+                    <label asp-for="StartDate"
+                           class="mb-2 block font-semibold text-gray-700">
+                        Start Date
+                    </label>
+                    <input asp-for="StartDate" type="datetime-local"
+                           asp-format="{0:yyyy-MM-ddTHH:mm}"
+                           class="w-full rounded-xl border border-gray-300 px-4 py-3" />
+                </div>
+
+                <div>
+                    <label asp-for="EndDate"
+                           class="mb-2 block font-semibold text-gray-700">
+                        End Date
+                    </label>
+                    <input asp-for="EndDate" type="datetime-local"
+                           asp-format="{0:yyyy-MM-ddTHH:mm}"
+                           class="w-full rounded-xl border border-gray-300 px-4 py-3" />
+                    <span asp-validation-for="EndDate"
+                          class="text-sm text-red-600"></span>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="mb-5 text-xl font-bold text-gray-900">
+                    Select Sale Products
+                </h2>
+
+                @{
+                    var productOptions = ViewBag.Products as IEnumerable<SelectListItem>
+                        ?? Enumerable.Empty<SelectListItem>();
+                }
+
+                @for (int i = 1; i <= 4; i++)
+                {
+                    var productProperty = $"Product{i}Id";
+                    var discountProperty = $"Discount{i}";
+
+                    <div class="mb-5 grid gap-4 rounded-xl border border-gray-200 p-5 sm:grid-cols-2">
+
+                        <div>
+                            <label class="mb-2 block font-semibold text-gray-700">
+                                Product @i
+                            </label>
+
+                            <select name="@productProperty"
+                                    class="w-full rounded-lg border border-gray-300 px-4 py-3">
+                                <option value="">Choose a product</option>
+
+                                @foreach (var product in productOptions)
+                                {
+                                    <option value="@product.Value">
+                                        @product.Text
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="mb-2 block font-semibold text-gray-700">
+                                Discount Percentage
+                            </label>
+
+                            <div class="flex items-center">
+                                <input name="@discountProperty"
+                                       type="number"
+                                       min="1"
+                                       max="99"
+                                       step="0.01"
+                                       value="10"
+                                       class="w-full rounded-lg border border-gray-300 px-4 py-3" />
+                                <span class="ml-3 font-bold text-orange-600">%</span>
+                            </div>
+                        </div>
+
+                    </div>
+                }
+            </div>
+
+            <div class="flex flex-wrap gap-4">
+                <button type="submit"
+                        class="rounded-xl bg-orange-600 px-8 py-3 font-bold text-white hover:bg-orange-700">
+                    Create Flash Sale
+                </button>
+
+                <a asp-action="Index"
+                   class="rounded-xl border border-gray-300 px-8 py-3 font-semibold text-gray-600 hover:bg-gray-100">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

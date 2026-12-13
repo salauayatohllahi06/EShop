@@ -18,6 +18,8 @@ namespace EShop.Data
         public DbSet<Category> Categories => Set<Category>();
         public DbSet<Order> Orders => Set<Order>();
         public DbSet<OrderItem> OrderItems => Set<OrderItem>();
+        public DbSet<FlashSale> FlashSales => Set<FlashSale>();
+        public DbSet<FlashSaleItem> FlashSaleItems => Set<FlashSaleItem>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -55,6 +57,22 @@ namespace EShop.Data
                 .HasIndex(o => o.PaymentReference)
                 .IsUnique()
                 .HasFilter("[PaymentReference] IS NOT NULL");
+
+            modelBuilder.Entity<FlashSale>()
+                .HasMany(f => f.Items)
+                .WithOne(i => i.FlashSale)
+                .HasForeignKey(i => i.FlashSaleId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<FlashSaleItem>()
+                .HasOne(i => i.Product)
+                .WithMany()
+                .HasForeignKey(i => i.ProductId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<FlashSaleItem>()
+                .HasIndex(i => new { i.FlashSaleId, i.ProductId })
+                .IsUnique();
         }
     }
 }
