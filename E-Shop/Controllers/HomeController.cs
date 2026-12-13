@@ -38,14 +38,16 @@ namespace EShop.Controllers
             ViewBag.Categories = categories;
 
             // Get currently active flash sale
+            var now = DateTime.SpecifyKind(DateTime.UtcNow, DateTimeKind.Unspecified);
+
             var flashSale = await _context.FlashSales
                 .AsNoTracking()
                 .Include(f => f.Items)
                 .ThenInclude(i => i.Product)
                 .Where(f =>
                     f.IsActive &&
-                    f.StartDate <= DateTime.Now &&
-                    f.EndDate > DateTime.Now)
+                    f.StartDate <= now &&
+                    f.EndDate > now)
                 .OrderByDescending(f => f.Id)
                 .FirstOrDefaultAsync();
 
