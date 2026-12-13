@@ -19,6 +19,42 @@ namespace EShop.Controllers
             _context = context;
         }
 
+        // NIGERIA TIME ZONE
+        private static TimeZoneInfo LagosTimeZone =>
+            TimeZoneInfo.FindSystemTimeZoneById(
+                OperatingSystem.IsWindows()
+                    ? "W. Central Africa Standard Time"
+                    : "Africa/Lagos"
+            );
+
+        // Convert Nigeria local time to UTC before saving to PostgreSQL.
+        private static DateTime LagosLocalToUtc(DateTime value)
+        {
+            var localTime = DateTime.SpecifyKind(
+                value,
+                DateTimeKind.Unspecified
+            );
+
+            return TimeZoneInfo.ConvertTimeToUtc(
+                localTime,
+                LagosTimeZone
+            );
+        }
+
+        // Convert UTC from PostgreSQL to Nigeria local time for forms.
+        private static DateTime UtcToLagos(DateTime value)
+        {
+            var utcTime = DateTime.SpecifyKind(
+                value,
+                DateTimeKind.Utc
+            );
+
+            return TimeZoneInfo.ConvertTimeFromUtc(
+                utcTime,
+                LagosTimeZone
+            );
+        }
+
         // ADMIN DASHBOARD
         public async Task<IActionResult> Index()
         {
@@ -38,8 +74,8 @@ namespace EShop.Controllers
 
             return View(new FlashSaleViewModel
             {
-                StartDate = DateTime.Now,
-                EndDate = DateTime.Now.AddDays(7)
+                StartDate = UtcToLagos(DateTime.UtcNow),
+                EndDate = UtcToLagos(DateTime.UtcNow.AddDays(7))
             });
         }
 
@@ -102,7 +138,7 @@ namespace EShop.Controllers
                 return View(model);
             }
 
-            // Only one active sale at a time.
+            // Deactivate previous active sales.
             var previousSales = await _context.FlashSales
                 .Where(f => f.IsActive)
                 .ToListAsync();
@@ -115,8 +151,11 @@ namespace EShop.Controllers
             var sale = new FlashSale
             {
                 Title = model.Title,
-                StartDate = model.StartDate,
-                EndDate = model.EndDate,
+
+                // Convert Nigeria time to UTC before saving.
+                StartDate = LagosLocalToUtc(model.StartDate),
+                EndDate = LagosLocalToUtc(model.EndDate),
+
                 IsActive = true
             };
 
@@ -149,7 +188,7 @@ namespace EShop.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-
+        // EDIT SALE - GET
         public async Task<IActionResult> Edit(int id)
         {
             var sale = await _context.FlashSales
@@ -164,8 +203,10 @@ namespace EShop.Controllers
             var model = new FlashSaleViewModel
             {
                 Title = sale.Title,
-                StartDate = sale.StartDate,
-                EndDate = sale.EndDate
+
+                // Display stored UTC dates as Nigeria local time.
+                StartDate = UtcToLagos(sale.StartDate),
+                EndDate = UtcToLagos(sale.EndDate)
             };
 
             var items = sale.Items.ToList();
@@ -197,7 +238,7 @@ namespace EShop.Controllers
             return View(model);
         }
 
-
+        // EDIT SALE - POST
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, FlashSaleViewModel model)
@@ -210,16 +251,20 @@ namespace EShop.Controllers
                 return NotFound();
 
             if (model.EndDate <= model.StartDate)
-                ModelState.AddModelError(nameof(model.EndDate),
-                    "End date must be after the start date.");
+            {
+                ModelState.AddModelError(
+                    nameof(model.EndDate),
+                    "End date must be after the start date."
+                );
+            }
 
             var selectedProducts = new[]
             {
-        (model.Product1Id, model.Discount1),
-        (model.Product2Id, model.Discount2),
-        (model.Product3Id, model.Discount3),
-        (model.Product4Id, model.Discount4)
-    };
+                (model.Product1Id, model.Discount1),
+                (model.Product2Id, model.Discount2),
+                (model.Product3Id, model.Discount3),
+                (model.Product4Id, model.Discount4)
+            };
 
             var productIds = selectedProducts
                 .Where(x => x.Item1.HasValue)
@@ -227,12 +272,20 @@ namespace EShop.Controllers
                 .ToList();
 
             if (productIds.Count == 0)
-                ModelState.AddModelError(nameof(model.Product1Id),
-                    "Select at least one product.");
+            {
+                ModelState.AddModelError(
+                    nameof(model.Product1Id),
+                    "Select at least one product."
+                );
+            }
 
             if (productIds.Distinct().Count() != productIds.Count)
-                ModelState.AddModelError("",
-                    "You cannot select the same product more than once.");
+            {
+                ModelState.AddModelError(
+                    "",
+                    "You cannot select the same product more than once."
+                );
+            }
 
             var existingIds = await _context.Products
                 .Where(p => productIds.Contains(p.Id))
@@ -240,8 +293,12 @@ namespace EShop.Controllers
                 .ToListAsync();
 
             if (existingIds.Count != productIds.Count)
-                ModelState.AddModelError("",
-                    "One or more selected products are invalid.");
+            {
+                ModelState.AddModelError(
+                    "",
+                    "One or more selected products are invalid."
+                );
+            }
 
             if (!ModelState.IsValid)
             {
@@ -250,8 +307,10 @@ namespace EShop.Controllers
             }
 
             sale.Title = model.Title;
-            sale.StartDate = model.StartDate;
-            sale.EndDate = model.EndDate;
+
+            // Convert Nigeria time to UTC before saving.
+            sale.StartDate = LagosLocalToUtc(model.StartDate);
+            sale.EndDate = LagosLocalToUtc(model.EndDate);
 
             _context.FlashSaleItems.RemoveRange(sale.Items);
 
@@ -274,7 +333,7 @@ namespace EShop.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-
+        // ACTIVATE / DEACTIVATE SALE
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ToggleStatus(int id)
@@ -296,26 +355,26 @@ namespace EShop.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        
-[HttpPost]
-[ValidateAntiForgeryToken]
-public async Task<IActionResult> Delete(int id)
-{
-    var sale = await _context.FlashSales
-        .Include(f => f.Items)
-        .FirstOrDefaultAsync(f => f.Id == id);
+        // DELETE SALE
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var sale = await _context.FlashSales
+                .Include(f => f.Items)
+                .FirstOrDefaultAsync(f => f.Id == id);
 
-    if (sale == null)
-        return NotFound();
+            if (sale == null)
+                return NotFound();
 
-    _context.FlashSales.Remove(sale);
+            _context.FlashSales.Remove(sale);
 
-    await _context.SaveChangesAsync();
+            await _context.SaveChangesAsync();
 
-    TempData["Success"] = "Flash sale deleted successfully!";
+            TempData["Success"] = "Flash sale deleted successfully!";
 
-    return RedirectToAction(nameof(Index));
-}
+            return RedirectToAction(nameof(Index));
+        }
 
         // LOAD PRODUCTS FOR DROPDOWNS
         private async Task LoadProductsAsync()

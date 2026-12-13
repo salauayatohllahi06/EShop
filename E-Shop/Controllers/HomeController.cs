@@ -38,7 +38,7 @@ namespace EShop.Controllers
             ViewBag.Categories = categories;
 
             // Get currently active flash sale
-            var now = DateTime.SpecifyKind(DateTime.UtcNow, DateTimeKind.Unspecified);
+            var now = DateTime.UtcNow;
 
             var flashSale = await _context.FlashSales
                 .AsNoTracking()
