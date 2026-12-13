@@ -5,68 +5,55 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>@ViewData["Title"] - EShop</title>
+    <title>@ViewData["Title"] - Psycho Store</title>
 
-    <script type="importmap"></script>
-
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/tailwind.styles.css" asp-append-version="true" />
-    <link href="/css/output.css" rel="stylesheet" asp-append-version="true">
+    <link href="~/css/output.css" rel="stylesheet" asp-append-version="true" />
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
 </head>
 
-<body class="min-h-screen bg-white text-gray-900">
+<body class="min-h-screen bg-[#f8f7f5] text-gray-900">
 
     <!-- NAVBAR -->
-    <header class="sticky top-0 z-50 border-b border-gray-100 bg-white/95 shadow-sm backdrop-blur-md">
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-[#17120f]/95 text-white shadow-xl backdrop-blur-xl">
 
-        <nav class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-4 lg:px-8">
 
             <!-- LOGO -->
             <a asp-controller="Home"
                asp-action="Index"
-               class="shrink-0 text-3xl font-black tracking-tight text-orange-600">
-                Psycho Store<span class="text-gray-900"></span>
+               class="shrink-0 text-2xl font-black tracking-tight sm:text-3xl">
+                <span class="text-orange-500">Psycho</span><span class="text-white"> Store.</span>
             </a>
 
             <!-- DESKTOP NAVIGATION -->
             <div class="hidden items-center gap-7 lg:flex">
 
-                <a asp-controller="Home"
-                   asp-action="Index"
-                   class="font-semibold text-gray-600 transition hover:text-orange-600">
-                    <i class="fa-solid fa-house"></i>
+                <a asp-controller="Home" asp-action="Index"
+                   class="font-medium text-gray-300 transition hover:text-orange-400">
                     Home
                 </a>
 
-                <a asp-controller="Product"
-                   asp-action="Index"
-                   class="font-semibold text-gray-600 transition hover:text-orange-600">
-                    <i class="fa-solid fa-store"></i>
+                <a asp-controller="Product" asp-action="Index"
+                   class="font-medium text-gray-300 transition hover:text-orange-400">
                     Products
                 </a>
 
-                <a asp-controller="Category"
-                   asp-action="Index"
-                   class="font-semibold text-gray-600 transition hover:text-orange-600">
-                    <i class="fa-solid fa-layer-group"></i>
+                <a asp-controller="Category" asp-action="Index"
+                   class="font-medium text-gray-300 transition hover:text-orange-400">
                     Categories
                 </a>
 
-                <a asp-controller="Home"
-                   asp-action="About"
-                   class="font-semibold text-gray-600 transition hover:text-orange-600">
-                    <i class="fa-solid fa-circle-info"></i>
+                <a asp-controller="Home" asp-action="About"
+                   class="font-medium text-gray-300 transition hover:text-orange-400">
                     About
                 </a>
 
-                <a asp-controller="Home"
-                   asp-action="Contact"
-                   class="font-semibold text-gray-600 transition hover:text-orange-600">
-                    <i class="fa-solid fa-envelope"></i>
+                <a asp-controller="Home" asp-action="Contact"
+                   class="font-medium text-gray-300 transition hover:text-orange-400">
                     Contact
                 </a>
 
@@ -75,164 +62,117 @@
             <!-- DESKTOP ACTIONS -->
             <div class="hidden items-center gap-5 lg:flex">
 
-                <a asp-controller="Cart"
-                   asp-action="Index"
-                   class="flex items-center gap-2 font-semibold text-gray-700 transition hover:text-orange-600">
+                <a asp-controller="Cart" asp-action="Index"
+                   class="flex items-center gap-2 font-semibold text-gray-300 transition hover:text-orange-400">
                     <i class="fa-solid fa-cart-shopping"></i>
                     Cart
                 </a>
 
                 @if (User.Identity?.IsAuthenticated != true)
                 {
-                    <a asp-controller="CustomerAccount"
-                       asp-action="Login"
-                       class="font-semibold text-gray-700 transition hover:text-orange-600">
-                        <i class="fa-solid fa-right-to-bracket"></i>
+                    <a asp-controller="CustomerAccount" asp-action="Login"
+                       class="font-semibold text-gray-300 transition hover:text-orange-400">
                         Login
                     </a>
 
-                    <a asp-controller="CustomerAccount"
-                       asp-action="Register"
-                       class="rounded-lg bg-orange-600 px-5 py-3 font-bold text-white shadow-sm transition hover:bg-orange-700">
-                        <i class="fa-solid fa-user-plus"></i>
-                       Sign Up
+                    <a asp-controller="CustomerAccount" asp-action="Register"
+                       class="rounded-full bg-gradient-to-r from-orange-500 to-orange-600 px-6 py-3 font-bold text-white shadow-lg shadow-orange-600/20 transition hover:-translate-y-0.5 hover:from-orange-400 hover:to-orange-500">
+                        Sign Up
                     </a>
                 }
                 else if (User.IsInRole("Customer"))
                 {
-                    <a asp-controller="Customer"
-                       asp-action="Dashboard"
-                       class="font-semibold text-gray-700 transition hover:text-orange-600">
+                    <a asp-controller="Customer" asp-action="Dashboard"
+                       class="font-semibold text-gray-300 transition hover:text-orange-400">
                         <i class="fa-solid fa-user mr-1"></i>
                         My Account
                     </a>
 
-                    <form asp-controller="CustomerAccount"
-                          asp-action="Logout"
-                          method="post">
+                    <form asp-controller="CustomerAccount" asp-action="Logout" method="post">
                         @Html.AntiForgeryToken()
-
                         <button type="submit"
-                                class="font-semibold text-red-600 transition hover:text-red-800">
+                                class="font-semibold text-red-400 transition hover:text-red-300">
                             Logout
                         </button>
                     </form>
                 }
 
-                @if (User.Identity?.IsAuthenticated == true &&
-                     User.IsInRole("Admin"))
+                @if (User.Identity?.IsAuthenticated == true && User.IsInRole("Admin"))
                 {
-                    <a asp-controller="Admin"
-                       asp-action="Index"
-                       class="font-bold text-orange-600 transition hover:text-orange-700">
-                        Admin Dashboard
+                    <a asp-controller="Admin" asp-action="Index"
+                       class="rounded-full border border-orange-500/40 px-4 py-2 font-bold text-orange-400 transition hover:bg-orange-500 hover:text-white">
+                        <i class="fa-solid fa-gauge-high mr-1"></i>
+                        Admin
                     </a>
                 }
 
             </div>
 
             <!-- MOBILE MENU -->
-            <details class="relative lg:hidden">
+            <details class="group relative lg:hidden">
 
-                <summary class="flex cursor-pointer list-none items-center justify-center rounded-lg border border-gray-200 px-4 py-3 text-gray-800 transition hover:bg-orange-50">
+                <summary class="flex cursor-pointer list-none items-center justify-center rounded-xl border border-white/10 bg-white/5 px-4 py-3 transition hover:bg-orange-500">
                     <i class="fa-solid fa-bars text-xl"></i>
                 </summary>
 
-                <div class="absolute right-0 top-14 z-50 w-72 rounded-xl border border-gray-100 bg-white p-5 shadow-xl">
+                <div class="absolute right-0 top-14 z-50 w-72 rounded-2xl border border-white/10 bg-[#211913] p-5 shadow-2xl">
 
                     <div class="flex flex-col gap-5">
 
-                        <a asp-controller="Home"
-                           asp-action="Index"
-                           class="font-semibold text-gray-700 hover:text-orange-600">
-                            Home
+                        <a asp-controller="Home" asp-action="Index"
+                           class="font-semibold text-gray-200 hover:text-orange-400">Home</a>
+
+                        <a asp-controller="Product" asp-action="Index"
+                           class="font-semibold text-gray-200 hover:text-orange-400">Products</a>
+
+                        <a asp-controller="Category" asp-action="Index"
+                           class="font-semibold text-gray-200 hover:text-orange-400">Categories</a>
+
+                        <a asp-controller="Home" asp-action="About"
+                           class="font-semibold text-gray-200 hover:text-orange-400">About</a>
+
+                        <a asp-controller="Home" asp-action="Contact"
+                           class="font-semibold text-gray-200 hover:text-orange-400">Contact</a>
+
+                        <a asp-controller="Cart" asp-action="Index"
+                           class="font-semibold text-gray-200 hover:text-orange-400">
+                            <i class="fa-solid fa-cart-shopping mr-2"></i>Cart
                         </a>
 
-                        <a asp-controller="Product"
-                           asp-action="Index"
-                           class="font-semibold text-gray-700 hover:text-orange-600">
-                            Products
-                        </a>
-
-                        <a asp-controller="Category"
-                           asp-action="Index"
-                           class="font-semibold text-gray-700 hover:text-orange-600">
-                            Categories
-                        </a>
-
-                        <a asp-controller="Home"
-                           asp-action="About"
-                           class="font-semibold text-gray-700 hover:text-orange-600">
-                            About
-                        </a>
-
-                        <a asp-controller="Home"
-                           asp-action="Contact"
-                           class="font-semibold text-gray-700 hover:text-orange-600">
-                            Contact
-                        </a>
-
-                        <a asp-controller="Cart"
-                           asp-action="Index"
-                           class="font-semibold text-gray-700 hover:text-orange-600">
-                            <i class="fa-solid fa-cart-shopping mr-2"></i>
-                            Cart
-                        </a>
-
-                        <hr class="border-gray-100" />
+                        <hr class="border-white/10" />
 
                         @if (User.Identity?.IsAuthenticated != true)
                         {
-                            <a asp-controller="CustomerAccount"
-                               asp-action="Login"
-                               class="font-semibold text-gray-700 hover:text-orange-600">
-                                Login
-                            </a>
+                            <a asp-controller="CustomerAccount" asp-action="Login"
+                               class="font-semibold text-gray-200 hover:text-orange-400">Login</a>
 
-                            <a asp-controller="CustomerAccount"
-                               asp-action="Register"
-                               class="rounded-lg bg-orange-600 px-5 py-3 text-center font-bold text-white hover:bg-orange-700">
-                                Sign Up
+                            <a asp-controller="CustomerAccount" asp-action="Register"
+                               class="rounded-xl bg-orange-600 px-5 py-3 text-center font-bold text-white hover:bg-orange-500">
+                                Create Account
                             </a>
                         }
                         else if (User.IsInRole("Customer"))
                         {
-                            <a asp-controller="Customer"
-                               asp-action="Dashboard"
-                               class="font-semibold text-gray-700 hover:text-orange-600">
-                                My Account
-                            </a>
+                            <a asp-controller="Customer" asp-action="Dashboard"
+                               class="font-semibold text-gray-200 hover:text-orange-400">My Account</a>
 
-                            <form asp-controller="CustomerAccount"
-                                  asp-action="Logout"
-                                  method="post">
+                            <form asp-controller="CustomerAccount" asp-action="Logout" method="post">
                                 @Html.AntiForgeryToken()
-
-                                <button type="submit"
-                                        class="font-semibold text-red-600">
-                                    Logout
-                                </button>
+                                <button type="submit" class="font-semibold text-red-400">Logout</button>
                             </form>
                         }
 
-                        @if (User.Identity?.IsAuthenticated == true &&
-                             User.IsInRole("Admin"))
+                        @if (User.Identity?.IsAuthenticated == true && User.IsInRole("Admin"))
                         {
-                            <a asp-controller="Admin"
-                               asp-action="Index"
-                               class="font-bold text-orange-600">
-                                Admin Dashboard
-                            </a>
+                            <a asp-controller="Admin" asp-action="Index"
+                               class="font-bold text-orange-400">Admin Dashboard</a>
                         }
 
                     </div>
-
                 </div>
-
             </details>
 
         </nav>
-
     </header>
 
     <!-- PAGE CONTENT -->
@@ -241,85 +181,84 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="bg-gray-950 px-6 py-14 text-white">
+    <footer class="bg-[#17120f] px-6 pb-8 pt-16 text-white">
 
-        <div class="mx-auto grid max-w-7xl gap-12 md:grid-cols-3">
+        <div class="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 lg:grid-cols-4">
 
             <div>
-                <h2 class="text-3xl font-black text-orange-500">
-                    Psycho Store
+                <h2 class="text-3xl font-black">
+                    <span class="text-orange-500">Psycho</span> Store.
                 </h2>
 
                 <p class="mt-5 max-w-sm leading-7 text-gray-400">
                     Your destination for discovering quality products
-                    and enjoying convenient online shopping.
+                    and enjoying a convenient online shopping experience.
                 </p>
+
+                <div class="mt-6 flex gap-3">
+                    <a href="#" aria-label="Instagram"
+                       class="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 text-gray-300 transition hover:bg-orange-500 hover:text-white">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="Facebook"
+                       class="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 text-gray-300 transition hover:bg-orange-500 hover:text-white">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" aria-label="WhatsApp"
+                       class="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 text-gray-300 transition hover:bg-orange-500 hover:text-white">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                </div>
             </div>
 
             <div>
                 <h3 class="text-lg font-bold">Quick Links</h3>
 
-                <div class="mt-5 flex flex-col gap-4 text-gray-400">
-
-                    <a asp-controller="Home"
-                       asp-action="Index"
-                       class="transition hover:text-orange-500">
-                        Home
-                    </a>
-
-                    <a asp-controller="Product"
-                       asp-action="Index"
-                       class="transition hover:text-orange-500">
-                        Products
-                    </a>
-
-                    <a asp-controller="Category"
-                       asp-action="Index"
-                       class="transition hover:text-orange-500">
-                        Categories
-                    </a>
-
-                    <a asp-controller="Home"
-                       asp-action="About"
-                       class="transition hover:text-orange-500">
-                        About Us
-                    </a>
-
-                    <a asp-controller="Home"
-                       asp-action="Contact"
-                       class="transition hover:text-orange-500">
-                        Contact
-                    </a>
-
+                <div class="mt-6 flex flex-col gap-4 text-gray-400">
+                    <a asp-controller="Home" asp-action="Index" class="transition hover:text-orange-400">Home</a>
+                    <a asp-controller="Product" asp-action="Index" class="transition hover:text-orange-400">Products</a>
+                    <a asp-controller="Category" asp-action="Index" class="transition hover:text-orange-400">Categories</a>
+                    <a asp-controller="Home" asp-action="About" class="transition hover:text-orange-400">About Us</a>
+                    <a asp-controller="Home" asp-action="Contact" class="transition hover:text-orange-400">Contact</a>
                 </div>
             </div>
 
             <div>
-                <h3 class="text-lg font-bold">Customer Support</h3>
+                <h3 class="text-lg font-bold">Customer Account</h3>
 
-                <p class="mt-5 max-w-sm leading-7 text-gray-400">
-                    We're here to make your shopping experience easier.
-                    Discover great products and shop with confidence.
+                <div class="mt-6 flex flex-col gap-4 text-gray-400">
+                    <a asp-controller="CustomerAccount" asp-action="Login" class="transition hover:text-orange-400">Login</a>
+                    <a asp-controller="CustomerAccount" asp-action="Register" class="transition hover:text-orange-400">Create Account</a>
+                    <a asp-controller="Cart" asp-action="Index" class="transition hover:text-orange-400">Shopping Cart</a>
+                    <a asp-controller="Customer" asp-action="Dashboard" class="transition hover:text-orange-400">My Orders</a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-lg font-bold">Need Help?</h3>
+
+                <p class="mt-6 leading-7 text-gray-400">
+                    Have questions about products, orders or payments?
+                    We're here to help.
                 </p>
 
-                <a asp-controller="Home"
-                   asp-action="Contact"
-                   class="mt-5 inline-block font-semibold text-orange-500 hover:text-orange-400">
-                    Get in touch
-                    <i class="fa-solid fa-arrow-right ml-1"></i>
+                <a asp-controller="Home" asp-action="Contact"
+                   class="mt-6 inline-flex items-center gap-2 font-bold text-orange-400 transition hover:text-orange-300">
+                    Contact Support
+                    <i class="fa-solid fa-arrow-right"></i>
                 </a>
             </div>
 
         </div>
 
-        <div class="mx-auto mt-12 max-w-7xl border-t border-gray-800 pt-7 text-center text-sm text-gray-500">
+        <div class="mx-auto mt-14 max-w-7xl border-t border-white/10 pt-7 text-center text-sm text-gray-500">
             © @DateTime.Now.Year Psycho Store. All rights reserved.
         </div>
 
     </footer>
 
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
