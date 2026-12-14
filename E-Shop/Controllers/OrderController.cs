@@ -1,5 +1,4 @@
-﻿
-using System.Net.Http.Headers;
+﻿using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
@@ -40,6 +39,32 @@ namespace EShop.Controllers
                    ?? new List<CartItem>();
         }
 
+        // GET THE CURRENT FLASH-SALE PRICE
+        private async Task<decimal> GetEffectivePriceAsync(
+            int productId,
+            decimal originalPrice)
+        {
+            var now = DateTime.UtcNow;
+
+            var discount = await _context.FlashSaleItems
+                .Where(i =>
+                    i.ProductId == productId &&
+                    i.FlashSale != null &&
+                    i.FlashSale.IsActive &&
+                    i.FlashSale.StartDate <= now &&
+                    i.FlashSale.EndDate >= now)
+                .Select(i => (decimal?)i.DiscountPercentage)
+                .FirstOrDefaultAsync();
+
+            if (discount == null)
+                return originalPrice;
+
+            return Math.Round(
+                originalPrice * (100m - discount.Value) / 100m,
+                2,
+                MidpointRounding.AwayFromZero);
+        }
+
         // CHECKOUT PAGE
         [HttpGet]
         public async Task<IActionResult> Checkout()
@@ -61,7 +86,11 @@ namespace EShop.Controllers
                     return RedirectToAction("Index", "Cart");
 
                 item.Name = product.Name;
-                item.Price = product.Price;
+
+                item.Price = await GetEffectivePriceAsync(
+                    product.Id,
+                    product.Price);
+
                 item.ImageUrl = product.ImageUrl;
                 item.Stock = product.Stock;
             }
@@ -120,6 +149,7 @@ namespace EShop.Controllers
             {
                 OrderNumber =
                     $"ESH-{DateTime.UtcNow:yyyyMMdd}-{Guid.NewGuid().ToString("N")[..8].ToUpper()}",
+
                 UserId = User.FindFirstValue(ClaimTypes.NameIdentifier),
                 CustomerName = model.CustomerName,
                 Email = model.Email,
@@ -155,14 +185,19 @@ namespace EShop.Controllers
                     return View(model);
                 }
 
-                var subtotal = product.Price * cartItem.Quantity;
+                // CALCULATE THE DISCOUNTED PRICE FROM THE DATABASE
+                var effectivePrice = await GetEffectivePriceAsync(
+                    product.Id,
+                    product.Price);
+
+                var subtotal = effectivePrice * cartItem.Quantity;
 
                 order.Items.Add(new OrderItem
                 {
                     ProductId = product.Id,
                     ProductName = product.Name,
                     ProductImageUrl = product.ImageUrl,
-                    UnitPrice = product.Price,
+                    UnitPrice = effectivePrice,
                     Quantity = cartItem.Quantity,
                     Subtotal = subtotal
                 });
@@ -227,6 +262,7 @@ namespace EShop.Controllers
             }
 
             var reference = $"ESHOP-{Guid.NewGuid():N}";
+
             var amountInKobo = (long)Math.Round(
                 order.TotalAmount * 100m,
                 MidpointRounding.AwayFromZero);
@@ -281,6 +317,7 @@ namespace EShop.Controllers
                 }
 
                 var data = root.GetProperty("data");
+
                 var authorizationUrl =
                     data.GetProperty("authorization_url").GetString();
 

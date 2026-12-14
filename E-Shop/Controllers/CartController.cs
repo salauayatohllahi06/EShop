@@ -1,5 +1,4 @@
-﻿
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json;
 using EShop.Data;
@@ -34,15 +33,39 @@ namespace EShop.Controllers
         private void SaveCart(List<CartItem> cart)
         {
             var cartJson = JsonSerializer.Serialize(cart);
-
             HttpContext.Session.SetString(CartSessionKey, cartJson);
+        }
+
+        // GET THE CURRENT FLASH-SALE PRICE
+        private async Task<decimal> GetEffectivePriceAsync(
+            int productId,
+            decimal originalPrice)
+        {
+            var now = DateTime.UtcNow;
+
+            var discount = await _context.FlashSaleItems
+                .Where(i =>
+                    i.ProductId == productId &&
+                    i.FlashSale != null &&
+                    i.FlashSale.IsActive &&
+                    i.FlashSale.StartDate <= now &&
+                    i.FlashSale.EndDate >= now)
+                .Select(i => (decimal?)i.DiscountPercentage)
+                .FirstOrDefaultAsync();
+
+            if (discount == null)
+                return originalPrice;
+
+            return Math.Round(
+                originalPrice * (100m - discount.Value) / 100m,
+                2,
+                MidpointRounding.AwayFromZero);
         }
 
         // CART PAGE
         public IActionResult Index()
         {
             var cart = GetCart();
-
             return View(cart);
         }
 
@@ -83,10 +106,14 @@ namespace EShop.Controllers
                 return RedirectToAction("Details", "Product", new { id = productId });
             }
 
+            var effectivePrice = await GetEffectivePriceAsync(
+                product.Id,
+                product.Price);
+
             if (existingItem != null)
             {
                 existingItem.Quantity = newQuantity;
-                existingItem.Price = product.Price;
+                existingItem.Price = effectivePrice;
                 existingItem.Stock = product.Stock;
                 existingItem.Name = product.Name;
                 existingItem.ImageUrl = product.ImageUrl;
@@ -97,7 +124,7 @@ namespace EShop.Controllers
                 {
                     ProductId = product.Id,
                     Name = product.Name,
-                    Price = product.Price,
+                    Price = effectivePrice,
                     ImageUrl = product.ImageUrl,
                     Quantity = quantity,
                     Stock = product.Stock
@@ -153,8 +180,12 @@ namespace EShop.Controllers
                 TempData["Error"] = $"Only {product.Stock} units are available.";
             }
 
+            var effectivePrice = await GetEffectivePriceAsync(
+                product.Id,
+                product.Price);
+
             item.Quantity = quantity;
-            item.Price = product.Price;
+            item.Price = effectivePrice;
             item.Stock = product.Stock;
             item.Name = product.Name;
             item.ImageUrl = product.ImageUrl;
