@@ -39,7 +39,6 @@ namespace EShop.Controllers
         }
 
         // PRODUCT LIST, SEARCH, FILTER AND SORT
-
         public async Task<IActionResult> Index(
             string? searchTerm,
             string? category,
@@ -55,7 +54,6 @@ namespace EShop.Controllers
 
             if (!string.IsNullOrWhiteSpace(searchTerm))
             {
-                // Allow searches containing multiple words.
                 var searchWords = searchTerm
                     .Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
@@ -101,7 +99,6 @@ namespace EShop.Controllers
             return View(await products.ToListAsync());
         }
 
-
         // PRODUCT DETAILS
         public async Task<IActionResult> Details(int? id)
         {
@@ -115,6 +112,35 @@ namespace EShop.Controllers
 
             if (product == null)
                 return NotFound();
+
+            // CHECK FOR AN ACTIVE FLASH SALE
+            var now = DateTime.UtcNow;
+
+            var discountPercentage = await _context.FlashSaleItems
+                .Where(i =>
+                    i.ProductId == product.Id &&
+                    i.FlashSale != null &&
+                    i.FlashSale.IsActive &&
+                    i.FlashSale.StartDate <= now &&
+                    i.FlashSale.EndDate >= now)
+                .Select(i => (decimal?)i.DiscountPercentage)
+                .FirstOrDefaultAsync();
+
+            // CALCULATE THE DISCOUNTED PRICE
+            decimal effectivePrice = product.Price;
+
+            if (discountPercentage.HasValue)
+            {
+                effectivePrice = Math.Round(
+                    product.Price * (100m - discountPercentage.Value) / 100m,
+                    2,
+                    MidpointRounding.AwayFromZero
+                );
+            }
+
+            ViewBag.OriginalPrice = product.Price;
+            ViewBag.EffectivePrice = effectivePrice;
+            ViewBag.DiscountPercentage = discountPercentage ?? 0m;
 
             return View(product);
         }

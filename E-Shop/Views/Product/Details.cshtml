@@ -2,6 +2,12 @@
 
 @{
     ViewData["Title"] = "Product Details";
+
+    decimal originalPrice = (decimal)ViewBag.OriginalPrice;
+    decimal effectivePrice = (decimal)ViewBag.EffectivePrice;
+    decimal discountPercentage = (decimal)ViewBag.DiscountPercentage;
+
+    bool isOnSale = discountPercentage > 0;
 }
 
 <div class="min-h-screen bg-gray-50 px-6 py-12">
@@ -39,19 +45,46 @@
                 <div class="mt-8 flex flex-wrap items-center justify-between gap-5">
 
                     <div>
-                        <p class="text-sm text-gray-500">Price</p>
 
-                        <p class="text-3xl font-bold text-orange-600">
-                            ₦@Model.Price.ToString("N2")
+                        <p class="text-sm text-gray-500">
+                            Price
                         </p>
+
+                        @if (isOnSale)
+                        {
+                            <div class="mb-2">
+                                <span class="rounded-full bg-red-100 px-3 py-1 text-sm font-bold text-red-600">
+                                    FLASH SALE - @discountPercentage% OFF
+                                </span>
+                            </div>
+
+                            <p class="text-lg text-gray-400 line-through">
+                                ₦@originalPrice.ToString("N2")
+                            </p>
+
+                            <p class="text-3xl font-bold text-orange-600">
+                                ₦@effectivePrice.ToString("N2")
+                            </p>
+                        }
+                        else
+                        {
+                            <p class="text-3xl font-bold text-orange-600">
+                                ₦@originalPrice.ToString("N2")
+                            </p>
+                        }
+
                     </div>
 
                     <div>
-                        <p class="text-sm text-gray-500">Available stock</p>
+
+                        <p class="text-sm text-gray-500">
+                            Available stock
+                        </p>
 
                         <p class="text-xl font-semibold text-gray-900">
                             @Model.Stock
                         </p>
+
                     </div>
 
                 </div>
